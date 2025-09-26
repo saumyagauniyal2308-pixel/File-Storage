@@ -1,0 +1,55 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login to Your Account</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+      body {
+        background: linear-gradient(to right, #d9afd9, #97d9e1);
+      }
+      .login-container {
+        max-width: 420px;
+        margin: 100px auto;
+        padding: 35px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      }
+    </style>
+  </head>
+  <body>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container mt-3">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="login-container">
+      <h2 class="text-center mb-4">Welcome Back 👋</h2>
+      <p class="text-muted text-center">Please enter your credentials to access your dashboard.</p>
+      <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username" class="form-control mb-3" placeholder="Enter your username" required />
+        
+        <label>Password</label>
+        <input type="password" name="password" class="form-control mb-3" placeholder="Enter your password" required />
+        
+        <button class="btn btn-primary w-100 mt-2">🔐 Login</button>
+      </form>
+      <div class="text-center mt-3">
+        <small>New here? <a href="{{ url_for('register') }}">Create an account</a></small>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+  </html>
